@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bl1c6ltrlwci1"]
+
+[ext_resource type="PackedScene" uid="uid://cykf4enblu8vn" path="res://Scenes/target.tscn" id="1_i2s6i"]
+[ext_resource type="Script" uid="uid://bo04v3nn7yih4" path="res://Scripts/test_target.gd" id="1_uhuqn"]
+
+[node name="Test_Target" type="Node3D" unique_id=2004948678]
+script = ExtResource("1_uhuqn")
+
+[node name="Target" parent="." unique_id=721060077 instance=ExtResource("1_i2s6i")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.016682506, 0, 0.012004137)
