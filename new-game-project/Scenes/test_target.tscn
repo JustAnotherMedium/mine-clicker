@@ -7,4 +7,6 @@
 script = ExtResource("1_uhuqn")
 
 [node name="Target" parent="." unique_id=721060077 instance=ExtResource("1_i2s6i")]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.016682506, 0, 0.012004137)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+base_size = 0.5
+grow_size = 0.8

@@ -1,12 +1,38 @@
 [gd_scene format=3 uid="uid://cykf4enblu8vn"]
 
-[ext_resource type="Script" uid="uid://dt8wru00kojff" path="res://Scripts/targetScript.gd" id="1_vq1qf"]
+[ext_resource type="Script" uid="uid://dt8prq4yc5ib7" path="res://Scripts/target_script.gd" id="1_vq1qf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vq1qf"]
+transparency = 1
+albedo_color = Color(1, 0.27500004, 0.25, 1)
+metallic = 0.8
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ar0hn"]
 height = 0.001
 
-[node name="Target" type="Area3D" unique_id=721060077]
+[sub_resource type="CylinderMesh" id="CylinderMesh_uhuqn"]
+height = 0.001
+
+[node name="Target" type="Area3D" unique_id=721060077 node_paths=PackedStringArray("behaviour", "mesh")]
 script = ExtResource("1_vq1qf")
+behaviour = NodePath("Behaviour")
+mat = SubResource("StandardMaterial3D_vq1qf")
+mesh = NodePath("MeshInstance3D")
+grow_time = 2.0
+wait_time = 2.0
+fade_time = 1.0
+base_size = 0.25
+grow_size = 0.75
+fade_size = 2.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1335726178]
+visible = false
 shape = SubResource("CylinderShape3D_ar0hn")
+
+[node name="Behaviour" type="Timer" parent="." unique_id=2033646208]
+one_shot = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=779370339]
+mesh = SubResource("CylinderMesh_uhuqn")
+
+[connection signal="timeout" from="Behaviour" to="." method="_on_behaviour_timeout"]

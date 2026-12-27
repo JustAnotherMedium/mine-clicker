@@ -1,0 +1,58 @@
+extends Area3D
+
+# Nodes
+@export var behaviour: Timer
+@export var mat: StandardMaterial3D
+@export var mesh: MeshInstance3D
+
+# Parameters
+@export var grow_time: float
+@export var wait_time: float
+@export var fade_time: float
+
+
+@export var base_size: float
+@export var grow_size: float
+@export var fade_size: float
+const height = 0.001
+
+# 1 - grow, 2 - wait, 3 - fade
+var state: int
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	scale = Vector3(base_size, base_size, base_size)
+	mesh.material_override = mat
+	state = 1
+	behaviour.start()
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	match(state):
+		1:
+			var size = lerp(grow_size, base_size, behaviour.time_left / grow_time)
+			scale = Vector3(size, size, size)
+		2:
+			pass
+		3:
+			var size = lerp(fade_size, grow_size, behaviour.time_left / fade_time)
+			scale = Vector3(size, size, size)
+			mat.albedo_color.a = lerp(0.0, 1.0, behaviour.time_left / fade_time)
+		4:
+			pass
+
+
+func _on_behaviour_timeout() -> void:
+	match(state):
+		1:
+			state = 2
+			behaviour.wait_time = wait_time
+			behaviour.start()
+		2:
+			state = 3
+			behaviour.wait_time = fade_time
+			behaviour.start()
+		3:
+			state = 4
+			queue_free() # for now
