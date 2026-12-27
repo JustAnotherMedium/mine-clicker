@@ -56,3 +56,17 @@ func _on_behaviour_timeout() -> void:
 		3:
 			state = 4
 			queue_free() # for now
+
+func _input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	var eventMouse = event as InputEventMouseButton
+	if (eventMouse != null and eventMouse.button_index == MOUSE_BUTTON_LEFT and eventMouse.pressed):
+		var dist = global_position.distance_to(event_position)
+		var score = 0
+		if (state == 1 or state == 2):
+			if (dist <= 0.5 * base_size):
+				score = 1.5
+			else:
+				score = 1
+		else:
+			score = 0.75
+		print(score)
