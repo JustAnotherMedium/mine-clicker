@@ -1,3 +1,5 @@
+class_name Target 
+
 extends Area3D
 
 # Nodes
@@ -18,6 +20,9 @@ const height = 0.001
 
 # 1 - grow, 2 - wait, 3 - fade
 var state: int
+
+signal clicked(score: float)
+signal faded
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -55,7 +60,7 @@ func _on_behaviour_timeout() -> void:
 			behaviour.start()
 		3:
 			state = 4
-			queue_free() # for now
+			faded.emit()
 
 func _input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	var eventMouse = event as InputEventMouseButton
@@ -69,4 +74,5 @@ func _input_event(camera: Node, event: InputEvent, event_position: Vector3, norm
 				score = 1
 		else:
 			score = 0.75
-		print(score)
+		
+		clicked.emit(score)

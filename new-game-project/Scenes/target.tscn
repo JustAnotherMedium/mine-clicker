@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dt8prq4yc5ib7" path="res://Scripts/target_script.gd" id="1_vq1qf"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vq1qf"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2228f"]
 transparency = 1
 albedo_color = Color(1, 0.27500004, 0.25, 1)
 metallic = 0.8
@@ -16,12 +16,12 @@ height = 0.001
 [node name="Target" type="Area3D" unique_id=721060077 node_paths=PackedStringArray("behaviour", "mesh")]
 script = ExtResource("1_vq1qf")
 behaviour = NodePath("Behaviour")
-mat = SubResource("StandardMaterial3D_vq1qf")
+mat = SubResource("StandardMaterial3D_2228f")
 mesh = NodePath("MeshInstance3D")
 grow_time = 2.0
 wait_time = 2.0
 fade_time = 1.0
-base_size = 0.25
+base_size = 0.5
 grow_size = 0.75
 fade_size = 2.0
 
