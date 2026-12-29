@@ -1,10 +1,10 @@
-class_name Target 
+class_name Target_Base
 
 extends Area3D
 
 # Nodes
 @export var behaviour: Timer
-@export var mat: StandardMaterial3D
+@export var color: Color
 @export var mesh: MeshInstance3D
 
 # Parameters
@@ -18,8 +18,9 @@ extends Area3D
 @export var fade_size: float
 const height = 0.001
 
-# 1 - grow, 2 - wait, 3 - fade
+# 0 - load, 1 - grow, 2 - wait, 3 - fade
 var state: int
+var material: StandardMaterial3D
 
 signal clicked(score: float)
 signal faded
@@ -27,14 +28,20 @@ signal faded
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	scale = Vector3(base_size, base_size, base_size)
-	mesh.material_override = mat
-	state = 1
+	
+	material = StandardMaterial3D.new()
+	material.albedo_color = color
+	material.metallic = 0.8
+	mesh.material_override = material # this is to give each instance its own material so that the fade effect doesnt copy to everything else
+	state = 0
 	behaviour.start()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	match(state):
+		0:
+			pass
 		1:
 			var size = lerp(grow_size, base_size, behaviour.time_left / grow_time)
 			scale = Vector3(size, size, size)
@@ -43,13 +50,17 @@ func _process(delta: float) -> void:
 		3:
 			var size = lerp(fade_size, grow_size, behaviour.time_left / fade_time)
 			scale = Vector3(size, size, size)
-			mat.albedo_color.a = lerp(0.0, 1.0, behaviour.time_left / fade_time)
+			material.albedo_color.a = lerp(0.0, 1.0, behaviour.time_left / fade_time)
 		4:
 			pass
 
 
 func _on_behaviour_timeout() -> void:
 	match(state):
+		0:
+			state = 1
+			behaviour.wait_time = grow_time
+			behaviour.start()
 		1:
 			state = 2
 			behaviour.wait_time = wait_time
@@ -76,3 +87,4 @@ func _input_event(camera: Node, event: InputEvent, event_position: Vector3, norm
 			score = 0.75
 		
 		clicked.emit(score)
+		

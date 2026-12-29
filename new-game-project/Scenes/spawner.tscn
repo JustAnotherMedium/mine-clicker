@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cu2guxl8dxqcs"]
+
+[ext_resource type="Script" uid="uid://0slo28u5hlxy" path="res://Scripts/spawner.gd" id="1_2bop2"]
+
+[node name="Spawner" type="Node3D" unique_id=1058129893 node_paths=PackedStringArray("spawn_timer", "targets")]
+script = ExtResource("1_2bop2")
+x_area = 5.0
+y_area = 5.0
+speed = 1.0
+spawn_timer = NodePath("Spawn_Timer")
+targets = NodePath("Targets")
+
+[node name="Spawn_Timer" type="Timer" parent="." unique_id=1897706015]
+wait_time = 0.5
+autostart = true
+
+[node name="Targets" type="Node3D" parent="." unique_id=1478620387]
+
+[connection signal="timeout" from="Spawn_Timer" to="." method="_on_spawn_timer_timeout"]

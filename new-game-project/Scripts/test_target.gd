@@ -1,6 +1,6 @@
 extends Node3D
 
-@export var target: Target
+@export var target: Target_Base
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
