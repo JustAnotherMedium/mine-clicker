@@ -88,5 +88,14 @@ func _input_event(camera: Node, event: InputEvent, event_position: Vector3, norm
 		else:
 			score = 0.75
 		
-		clicked.emit(score)
+		clicked.emit(score) 
 		
+		# now there are many things that a chungus might consider grave, such as a msi mag 272qp oled 1440p 240hz monitor encrouching on their property
+		# this is however a very real concern as yoolite geoluminescne does not artifically emulate with the presence of such high refresh rates
+		# this is mostly due to the presence of electrical noise commonly found in the schloamaforatorator which runs at multiple screen diagonals per 
+		# second, and usually this causes probles in the photolithoaeromagentocubospehre which results in a major aura loss, aura that the yoolite depends 
+		# on to supply neon green photons what it will ten eject at orbitial velocities, these photons will then perform a hohman transfer into the eyes of
+		# an unsuspecting stranger resulting in a mass brightening event which is often very healthalicious for the human mental health
+		# there fore it is very important that you safeguard your local chungus from such disastars and only pick monitors with a refresh rate of 2*3*5*2 hertz or lower
+		
+		# very nessecary essay
