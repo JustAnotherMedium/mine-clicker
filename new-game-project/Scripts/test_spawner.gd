@@ -1,18 +1,4 @@
-extends Node3D
-
-@export var x_area: float
-@export var y_area: float
-@export var speed: float
-
-@export var spawn_timer: Timer
-@export var targets: Node3D
-
-@export var target_interface: PackedScene
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	spawn_timer.wait_time = spawn_timer.wait_time / speed
-
+extends Spawner
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
