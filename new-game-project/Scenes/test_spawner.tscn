@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://cu2guxl8dxqcs"]
 
-[ext_resource type="Script" uid="uid://0slo28u5hlxy" path="res://Scripts/spawner.gd" id="1_2bop2"]
+[ext_resource type="Script" uid="uid://0slo28u5hlxy" path="res://Scripts/test_spawner.gd" id="1_nn6fm"]
+[ext_resource type="PackedScene" uid="uid://bl1c6ltrlwci1" path="res://Scenes/test_target.tscn" id="2_ogrgg"]
 
-[node name="Spawner" type="Node3D" unique_id=1058129893 node_paths=PackedStringArray("spawn_timer", "targets")]
-script = ExtResource("1_2bop2")
+[node name="Test_Spawner" type="Node3D" unique_id=1058129893 node_paths=PackedStringArray("spawn_timer", "targets")]
+script = ExtResource("1_nn6fm")
 x_area = 5.0
 y_area = 5.0
 speed = 1.0
 spawn_timer = NodePath("Spawn_Timer")
 targets = NodePath("Targets")
+target_interface = ExtResource("2_ogrgg")
 
 [node name="Spawn_Timer" type="Timer" parent="." unique_id=1897706015]
 wait_time = 0.5

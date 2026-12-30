@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://d122swwojfd6g"]
 
-[ext_resource type="PackedScene" uid="uid://bl1c6ltrlwci1" path="res://Scenes/test_target.tscn" id="1_ormqy"]
-[ext_resource type="PackedScene" uid="uid://cu2guxl8dxqcs" path="res://Scenes/spawner.tscn" id="2_00vsl"]
+[ext_resource type="PackedScene" uid="uid://cu2guxl8dxqcs" path="res://Scenes/test_spawner.tscn" id="2_00vsl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ormqy"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -26,5 +25,4 @@ shadow_enabled = true
 [node name="Camera3D" type="Camera3D" parent="." unique_id=976593004]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -7.2293587)
 
-[node name="Spawner" parent="." unique_id=1058129893 instance=ExtResource("2_00vsl")]
-target_interface = ExtResource("1_ormqy")
+[node name="Test_Spawner" parent="." unique_id=1058129893 instance=ExtResource("2_00vsl")]
