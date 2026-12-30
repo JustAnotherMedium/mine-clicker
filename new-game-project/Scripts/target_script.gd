@@ -30,8 +30,10 @@ func _ready() -> void:
 	scale = Vector3(base_size, base_size, base_size)
 	
 	material = StandardMaterial3D.new()
+	# these two may be changed with models
 	material.albedo_color = color
 	material.metallic = 0.8
+	material.transparency =BaseMaterial3D.TRANSPARENCY_ALPHA # but this step is very important
 	mesh.material_override = material # this is to give each instance its own material so that the fade effect doesnt copy to everything else
 	state = 0
 	behaviour.start()
