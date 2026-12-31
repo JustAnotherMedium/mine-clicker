@@ -1,6 +1,10 @@
+class_name Test_Target
+
 extends Node3D
 
-@export var target: Target_Base
+@export var target: Target_Obj
+
+signal report_click(score: float)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

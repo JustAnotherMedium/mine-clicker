@@ -1,4 +1,4 @@
-class_name Target_Base
+class_name Target_Obj
 
 extends Area3D
 
