@@ -19,9 +19,9 @@ func _process(delta: float) -> void:
 
 
 func _on_target_clicked(score: float) -> void:
-	print("click: ", score)
+	report_click.emit(score)
 	queue_free()
 
 func _on_target_faded() -> void:
-	print("faded")
+	report_click.emit(0.0)
 	queue_free()

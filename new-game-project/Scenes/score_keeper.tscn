@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bt1mpim3i0xai"]
+
+[ext_resource type="Script" uid="uid://cprjid0j0034j" path="res://Scripts/score_keeper.gd" id="1_5mqen"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_00vsl"]
+font_size = 60
+
+[node name="Score_Keeper" type="Control" unique_id=1246138080 node_paths=PackedStringArray("label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5mqen")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="." unique_id=1495301084]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "00000"
+label_settings = SubResource("LabelSettings_00vsl")
